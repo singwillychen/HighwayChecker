@@ -22,11 +22,7 @@ docker exec highway-checker node scripts/tdx-test.js      # 測 TDX 介接
 
 `/api/tdx/raw?kind=section` 與 `kind=live` 會回傳 TDX 原始資料前 3 筆，用來核對欄位名稱。
 
-## 個人作品集（`portfolio/`）
+## 個人作品集
 
-純靜態頁面，展示 18 件 AI 作品（分四類），含中英切換與「快速檢視」快照。
-
-- Docker / NAS：與上面同一個容器，打開 `http://NAS的IP:8080/portfolio/`。
-- GitHub Pages：Settings → Pages → Source 選「Deploy from a branch」，選分支與 `/ (root)`，
-  網址為 `https://<帳號>.github.io/HighwayChecker/portfolio/`（根目錄就是高速公路塞不塞）。
-- 作品資料（名稱、說明、痛點、做法、連結）在 `portfolio/works.js`；截圖與示意畫面的對應在 `portfolio/index.html` 的 `SNAPS`。
+作品集已合併到 [ai-portfolio](https://github.com/singwillychen/ai-portfolio)（https://singwillychen.github.io/ai-portfolio/）。
+這裡的 `portfolio/` 只是轉址頁，舊連結會自動跳過去。

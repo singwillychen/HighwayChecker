@@ -15,12 +15,10 @@ const PATH_LIVE = process.env.TDX_PATH_LIVE || '/v2/Road/Traffic/Live/Freeway';
 const CACHE_MS = 60 * 1000;
 const WEB_ROOT = __dirname;
 const STATIC = new Set(['/', '/index.html']);
-// 個人作品集（portfolio/）：只開放這幾個檔案
+// 個人作品集已搬到 ai-portfolio，這裡只留一個轉址頁
 const PORTFOLIO = {
   '/portfolio/': ['portfolio/index.html', 'text/html; charset=utf-8'],
   '/portfolio/index.html': ['portfolio/index.html', 'text/html; charset=utf-8'],
-  '/portfolio/works.js': ['portfolio/works.js', 'text/javascript; charset=utf-8'],
-  '/portfolio/assets/highway.jpg': ['portfolio/assets/highway.jpg', 'image/jpeg'],
 };
 
 let token = null, tokenExp = 0, cache = null, cacheAt = 0, sectionCache = null, sectionAt = 0;
