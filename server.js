@@ -19,6 +19,7 @@ const STATIC = new Set(['/', '/index.html']);
 const PORTFOLIO = {
   '/portfolio/': ['portfolio/index.html', 'text/html; charset=utf-8'],
   '/portfolio/index.html': ['portfolio/index.html', 'text/html; charset=utf-8'],
+  '/portfolio/works.js': ['portfolio/works.js', 'text/javascript; charset=utf-8'],
   '/portfolio/assets/highway.jpg': ['portfolio/assets/highway.jpg', 'image/jpeg'],
 };
 

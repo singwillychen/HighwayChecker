@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 產品作品集</title>
-<meta name="description" content="個人 AI 產品作品集：高速公路塞不塞、聲音模擬程式、CREW 客服系統。">
+<meta name="description" content="個人 AI 作品集：18 件用 AI 打造的應用、工具、電商系統與學習專案。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -29,17 +29,17 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 nav a{color:var(--text-2);text-decoration:none;padding:12px 14px;font-size:15px}
 nav a.pill{color:var(--bg);background:var(--text);padding:12px 18px;border-radius:999px;font-weight:500}
 
-/* language toggle */
-.lang-toggle{margin-left:4px;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:border-color .2s}
+/* language toggle: globe + sliding knob */
+.lang-toggle{margin-left:4px;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:border-color .2s}
 .lang-toggle:hover{border-color:#6B7585}
 .lang-toggle:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .globe{display:inline-flex;transition:transform .3s}
 .lang-toggle:hover .globe{transform:rotate(-14deg)}
-.track{position:relative;display:inline-flex;width:84px;height:32px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:700}
-.knob{position:absolute;top:3px;left:3px;width:39px;height:26px;border-radius:999px;background:var(--accent);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-html[data-lang="en"] .knob{transform:translateX(39px)}
-.track span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;color:var(--faint);transition:color .3s}
-html[data-lang="zh"] .t-zh,html[data-lang="en"] .t-en{color:var(--on-accent)}
+.track{position:relative;display:grid;grid-template-columns:1fr 1fr;width:84px;height:32px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:700}
+.track .knob{position:absolute;top:3px;left:3px;width:39px;height:26px;border-radius:999px;background:var(--accent);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+html[data-lang="en"] .track .knob{transform:translateX(39px)}
+.track .lbl{position:relative;display:flex;align-items:center;justify-content:center;color:var(--faint);transition:color .3s}
+html[data-lang="zh"] .track .lbl-zh,html[data-lang="en"] .track .lbl-en{color:var(--on-accent)}
 .spin svg{animation:spin .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes spin{50%{transform:rotate(200deg) scale(1.25)}to{transform:rotate(360deg)}}
 .pop{animation:pop .45s ease-out}
@@ -49,13 +49,16 @@ html[data-lang="zh"] .t-zh,html[data-lang="en"] .t-en{color:var(--on-accent)}
 .hero{padding:96px 0 72px;display:flex;flex-direction:column;gap:28px}
 h1{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.1;font-weight:900;letter-spacing:-.01em;max-width:920px}
 h1 span{display:block}
-.lead{margin:0;max-width:640px;font-size:18px;line-height:1.75;color:var(--muted)}
+.lead{margin:0;max-width:680px;font-size:18px;line-height:1.75;color:var(--muted)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;border:0}
 .btn-accent{background:var(--accent);color:var(--on-accent)}
 .btn-accent:hover{color:var(--on-accent);background:var(--accent-hi)}
 .btn-ghost{border:1px solid var(--line-2);color:var(--text);background:transparent;font-weight:500}
 .btn-ghost:hover{color:var(--text);border-color:#6B7585}
+.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:16px}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1;color:var(--text)}
+.stat span{font-size:14px;color:var(--muted)}
 
 /* work */
 #work{padding:24px 0 96px;display:flex;flex-direction:column;gap:32px}
@@ -65,50 +68,68 @@ h2{margin:0;font-size:34px;font-weight:700}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text-2);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700}
+.filters button span{opacity:.7;margin-left:6px;font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .25s}
 .card:hover{border-color:var(--accent);box-shadow:0 18px 40px -20px rgba(0,0,0,.8);transform:translateY(-4px)}
-.thumb{aspect-ratio:16/10;background:var(--surface-2);position:relative;overflow:hidden}
+.thumb{aspect-ratio:16/9;background:var(--surface-2);position:relative;overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-.thumb .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:64px;color:var(--ghost)}
+.thumb .num{position:absolute;left:20px;bottom:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--ghost)}
+.thumb .cat-ico{position:absolute;right:20px;top:20px;color:var(--accent);opacity:.85}
 .thumb .mini{position:absolute;inset:0;transform:scale(.62);transform-origin:top left;width:161%;height:161%;pointer-events:none}
-.body{padding:24px;display:flex;flex-direction:column;gap:14px;flex-grow:1}
+.status{position:absolute;right:12px;bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(14,17,22,.85);color:var(--text);border:1px solid var(--line-2)}
+.status.live{color:#7FD99A;border-color:#2F5A3D}
+.status.wip{color:var(--accent);border-color:#5A4718}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex-grow:1}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:#AEB5BF}
 .tag.cat{background:var(--accent-bg);color:var(--accent);font-weight:500}
-h3{margin:0;font-size:24px;font-weight:700}
+h3{margin:0;font-size:21px;line-height:1.35;font-weight:700}
 .desc{margin:0;font-size:15px;line-height:1.7;color:var(--muted);flex-grow:1}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
 .open:hover{color:var(--bg);background:#fff}
-.open[aria-disabled="true"]{background:var(--surface-2);color:var(--faint);cursor:not-allowed}
+.open.repo{background:transparent;color:var(--text-2);border:1px solid var(--line-2);font-weight:500}
+.open.repo:hover{color:var(--text);border-color:#6B7585;background:transparent}
 .peek{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,color .2s}
 .peek:hover,.peek:focus-visible,.peek[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
 .peek svg{transition:transform .25s}
 .peek:hover svg{transform:scale(1.15)}
 
-/* quick view popover */
-.qv{position:fixed;z-index:50;width:min(560px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--accent);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:top left;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+/* quick view */
+.qv{position:fixed;z-index:50;width:min(560px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--accent);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);overflow:hidden;opacity:0;transform:translateY(8px) scale(.97);transform-origin:top left;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
 .qv.show{opacity:1;transform:none;pointer-events:auto}
-.qv.expanded{left:50%!important;top:50%!important;width:min(960px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;transform:translate(-50%,-50%)}
+.qv.expanded{left:50%!important;top:50%!important;width:min(960px,calc(100vw - 32px));max-height:calc(100vh - 32px);transform:translate(-50%,-50%)}
 .qv.expanded:not(.show){transform:translate(-50%,-48%) scale(.97)}
-.qv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.qv-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px}
-.qv-badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-weight:500}
-.qv-tools{display:flex;gap:6px}
+.qv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}
+.qv-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;min-width:0}
+.qv-title #qvTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qv-badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-weight:500;flex:none}
+.qv-tools{display:flex;gap:6px;flex:none}
 .qv-tools button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .qv-tools button:hover{border-color:var(--accent);color:var(--accent)}
-.qv-stage{background:var(--bg);aspect-ratio:16/11;overflow:hidden;position:relative}
-.qv.expanded .qv-stage{aspect-ratio:auto;max-height:none}
+.qv-scroll{overflow:auto;flex:1;min-height:0}
+.qv-stage{background:var(--bg);aspect-ratio:16/10;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.qv-stage[hidden]{display:none}
+.qv.expanded .qv-stage{aspect-ratio:auto}
 .qv-stage img{width:100%;display:block}
 .qv:not(.expanded) .qv-stage img{height:100%;object-fit:cover;object-position:top}
-.qv-foot{padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.qv-detail{padding:18px 20px;display:grid;gap:14px}
+.qv.expanded .qv-detail{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;padding:24px}
+.qv-detail h4{margin:0 0 4px;font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--accent);font-weight:500}
+.qv-detail p{margin:0;font-size:14px;line-height:1.7;color:var(--text-2)}
+.qv-detail .note{grid-column:1/-1;border-left:0;background:var(--accent-bg);border-radius:12px;padding:14px 16px}
+.qv-detail .note p{color:var(--text)}
+.qv-detail .toolchips{display:flex;flex-wrap:wrap;gap:6px}
+.qv-detail .toolchips span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--text-2)}
+.qv-foot{padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);flex:none}
+.qv-links{display:flex;flex-wrap:wrap;gap:8px}
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(5,7,10,.7);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.show{opacity:1;pointer-events:auto}
 
-/* mock UIs (illustrative snapshots) */
+/* illustrative mock UIs */
 .mock{padding:22px;display:flex;flex-direction:column;gap:14px;height:100%;font-size:14px;color:var(--text)}
-.mock-h{display:flex;align-items:center;justify-content:space-between}
+.mock-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mock-h b{font-size:16px}
 .mock-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.7;color:var(--text-2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -121,7 +142,7 @@ h3{margin:0;font-size:24px;font-weight:700}
 .play{width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
 .bar{flex:1;height:4px;border-radius:2px;background:var(--line-2);position:relative;overflow:hidden}
 .bar::after{content:"";position:absolute;inset:0;width:38%;background:var(--accent)}
-.crew{display:grid;grid-template-columns:150px 1fr;gap:12px;height:100%}
+.crew{display:grid;grid-template-columns:150px 1fr;gap:12px;flex:1}
 .inbox{display:flex;flex-direction:column;gap:8px}
 .ticket{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--muted)}
 .ticket b{display:block;color:var(--text);font-size:13px}
@@ -142,7 +163,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
 .foot-title{font-size:28px;font-weight:700}
 .foot-note{color:var(--muted);font-size:15px;margin-top:8px}
 
-@media (max-width:640px){.crew{grid-template-columns:1fr}.inbox{display:none}.hero{padding:64px 0 48px}}
+@media (max-width:640px){.crew{grid-template-columns:1fr}.inbox{display:none}.hero{padding:64px 0 48px}.stats{gap:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -156,7 +177,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       <a href="#contact" class="pill" data-i18n="navContact"></a>
       <button type="button" class="lang-toggle" id="langBtn">
         <span class="globe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <span class="track" aria-hidden="true"><span class="knob"></span><span class="t-zh">中</span><span class="t-en">EN</span></span>
+        <span class="track" aria-hidden="true"><span class="knob"></span><span class="lbl lbl-zh">中</span><span class="lbl lbl-en">EN</span></span>
       </button>
     </nav>
   </header>
@@ -170,6 +191,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
         <a href="#work" class="btn btn-accent" data-i18n="ctaWork"></a>
         <a href="#contact" class="btn btn-ghost" data-i18n="ctaContact"></a>
       </div>
+      <div class="stats" id="stats"></div>
     </section>
 
     <section id="work">
@@ -190,7 +212,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     <div><div class="foot-title" data-i18n="footTitle"></div><div class="foot-note" data-i18n="footNote"></div></div>
     <div class="ctas" style="margin:0">
       <a href="mailto:" class="btn btn-accent" data-i18n="email"></a>
-      <a href="#" class="btn btn-ghost" data-i18n="social"></a>
+      <a href="https://github.com/singwillychen" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
   </footer>
 </div>
@@ -204,25 +226,28 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
       <button type="button" id="qvClose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
     </div>
   </div>
-  <div class="qv-stage" id="qvStage"></div>
-  <div class="qv-foot"><span id="qvNote"></span><a class="open" id="qvOpen" target="_blank" rel="noopener"></a></div>
+  <div class="qv-scroll">
+    <div class="qv-stage" id="qvStage" hidden></div>
+    <div class="qv-detail" id="qvDetail"></div>
+  </div>
+  <div class="qv-foot"><span id="qvNote"></span><div class="qv-links" id="qvLinks"></div></div>
 </div>
 
-<template id="mock-voice">
+<template id="mock-voicesprite">
   <div class="mock">
-    <div class="mock-h"><b data-i18n="mvTitle"></b><span class="chip" data-i18n="mvLang"></span></div>
+    <div class="mock-h"><b>VoiceSprite</b><span class="chip on" data-i18n="mvReady"></span></div>
+    <div class="chips"><span class="chip on" data-i18n="mvChar1"></span><span class="chip" data-i18n="mvChar2"></span><span class="chip" data-i18n="mvChar3"></span><span class="chip" data-i18n="mvBg"></span></div>
     <div class="mock-box" data-i18n="mvText"></div>
-    <div class="chips"><span class="chip on" data-i18n="mvV1"></span><span class="chip" data-i18n="mvV2"></span><span class="chip" data-i18n="mvV3"></span><span class="chip" data-i18n="mvTone"></span></div>
     <div class="wave" aria-hidden="true"></div>
-    <div class="player"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E1116"><path d="M7 5v14l12-7z"/></svg></span><span class="bar"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">00:07 / 00:18</span></div>
+    <div class="player"><span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0E1116"><path d="M7 5v14l12-7z"/></svg></span><span class="bar"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">00:04 / 00:11</span></div>
   </div>
 </template>
 <template id="mock-crew">
   <div class="mock">
-    <div class="mock-h"><b>CREW</b><span class="chip on" data-i18n="mcAuto"></span></div>
+    <div class="mock-h"><b data-i18n="mcRole"></b><span class="chip on" data-i18n="mcPassed"></span></div>
     <div class="crew">
       <div class="inbox">
-        <div class="ticket on"><b data-i18n="mcT1"></b><span data-i18n="mcT1s"></span></div>
+        <div class="ticket on"><b>LINE</b><span data-i18n="mcT1s"></span></div>
         <div class="ticket"><b data-i18n="mcT2"></b><span data-i18n="mcT2s"></span></div>
         <div class="ticket"><b data-i18n="mcT3"></b><span data-i18n="mcT3s"></span></div>
       </div>
@@ -236,61 +261,81 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   </div>
 </template>
 
+<script src="works.js"></script>
 <script>
 (function () {
   var T = {
     zh: {
       brand: '[你的名字] · AI Lab', navWork: '作品', navAbout: '關於我', navContact: '聯絡',
-      toggleLabel: '切換為英文', eyebrow: 'PERSONAL AI PRODUCTS · 個人 AI 產品',
+      toggleLabel: '切換為英文', eyebrow: 'PERSONAL AI PRODUCTS · 個人 AI 作品',
       h1a: '把生活裡的小問題，', h1b: '做成好用的 AI 工具。',
-      intro: '我是一位運動用品進口電商的創業者，也在 AI 停車設備公司工作。這裡收錄我用 AI 打造的產品：從國道路況、聲音模擬到 AI 客服系統。',
+      intro: '從工作現場、自家電商到孩子的學習，遇到重複出現的問題，我就用 AI 動手做成工具。這裡收錄 18 件作品，滑到按鈕上就能快速檢視每一件。',
       ctaWork: '看所有作品', ctaContact: '合作洽詢', workTitle: '作品', filterLabel: '依分類篩選',
-      open: '開啟網站', openSoon: '網址待補', peek: '快速檢視', expand: '展開大圖', shrink: '縮小', close: '關閉',
-      real: '實際畫面', mock: '示意畫面', noteReal: '實際網站截圖', noteMock: '介面示意，非實際截圖',
+      statWorks: '件作品', statLive: '件已完成或使用中', statCats: '個領域',
+      open: '開啟網站', repo: '原始碼', peek: '快速檢視', expand: '展開', shrink: '縮小', close: '關閉',
+      shot: '實際畫面', mock: '示意畫面', info: '作品重點',
+      noteShot: '實際網站截圖', noteMock: '介面示意，非實際截圖', noteInfo: '滑出框外自動關閉',
+      hPain: '要解決的問題', hSol: '做法', hAI: 'AI 的角色', hHi: '成果', hTools: '使用工具', hNote: '我的話',
       aboutTitle: '關於我',
-      about1: '白天在 AI 停車設備公司工作，同時經營運動用品進口與線上商店。習慣用 AI 工具整理生活與工作，遇到重複出現的問題，就動手做成小產品。',
+      about1: '[簡介待定：確認後放上新版，含目前在 Twoway 的工作]',
       about2: '[補充：你的專長、使用的工具或想合作的方向]',
-      footTitle: '有想法？一起做點什麼。', footNote: '© 2026 [你的名字]', email: '寄 Email', social: '[社群連結]',
-      cats: { all: '全部', traffic: '交通', voice: '語音', service: '客服' },
-      count: function (n, s) { return '共 ' + n + ' 個產品 · 目前顯示 ' + s + ' 個'; },
-      mvTitle: '聲音模擬', mvLang: '中文', mvText: '「歡迎光臨週末戰士，今天全館運動用品享有會員獨家優惠。」',
-      mvV1: '溫暖女聲', mvV2: '沉穩男聲', mvV3: '活潑童聲', mvTone: '語速 1.0x',
-      mcAuto: 'AI 自動回覆中', mcT1: '王小姐', mcT1s: '訂單何時出貨？', mcT2: 'Kevin', mcT2s: '可以換尺寸嗎？', mcT3: '陳先生', mcT3s: '發票怎麼開？',
+      footTitle: '有想法？一起做點什麼。', footNote: '© 2026 [你的名字]', email: '寄 Email',
+      cats: { all: '全部', ai: 'AI 應用', tools: '實用工具', ecommerce: '電商營運', learning: '學習與生活' },
+      count: function (n, s) { return '共 ' + n + ' 件作品 · 目前顯示 ' + s + ' 件'; },
+      mvReady: '聲線已建立', mvChar1: '狐狸巫女', mvChar2: '機器人', mvChar3: '貓咪店長', mvBg: '綠幕輸出',
+      mvText: '「歡迎來到直播間！今天要跟大家介紹新到的露營裝備。」',
+      mcRole: 'AI 員工 · 客服專員', mcPassed: '考核通過 · 上工中', mcT1s: '訂單何時出貨？', mcT2: '網站', mcT2s: '可以換尺寸嗎？', mcT3: '電話', mcT3s: '營業時間？',
       mcQ: '請問我昨天下的訂單什麼時候會出貨？', mcA: '您好！訂單 #A1024 已完成揀貨，預計今天下午出貨，出貨後會再傳物流單號給您。', mcQ2: '好的，那可以改寄到公司嗎？'
     },
     en: {
       brand: '[Your Name] · AI Lab', navWork: 'Work', navAbout: 'About', navContact: 'Contact',
       toggleLabel: 'Switch to Chinese', eyebrow: 'PERSONAL AI PRODUCTS',
       h1a: 'Turning everyday problems', h1b: 'into useful AI tools.',
-      intro: 'I run a sporting-goods import business and online shop, and I also work at an AI parking-device company. Here are the products I have built with AI, from highway traffic and voice simulation to an AI customer-support system.',
+      intro: 'From the job site and my own online store to my kids’ learning, whenever a problem keeps coming back I build an AI tool for it. Here are 18 of them; hover a button to take a quick look at each.',
       ctaWork: 'See all work', ctaContact: 'Work with me', workTitle: 'Work', filterLabel: 'Filter by category',
-      open: 'Open site', openSoon: 'Link coming soon', peek: 'Quick view', expand: 'Expand', shrink: 'Shrink', close: 'Close',
-      real: 'Live screenshot', mock: 'Illustration', noteReal: 'Screenshot of the live site', noteMock: 'Interface illustration, not a real screenshot',
+      statWorks: 'projects', statLive: 'done or in use', statCats: 'areas',
+      open: 'Open site', repo: 'Source', peek: 'Quick view', expand: 'Expand', shrink: 'Shrink', close: 'Close',
+      shot: 'Live screenshot', mock: 'Illustration', info: 'Highlights',
+      noteShot: 'Screenshot of the live site', noteMock: 'Interface illustration, not a real screenshot', noteInfo: 'Moves away to close',
+      hPain: 'PROBLEM', hSol: 'APPROACH', hAI: 'ROLE OF AI', hHi: 'RESULT', hTools: 'TOOLS', hNote: 'MY NOTE',
       aboutTitle: 'About me',
-      about1: 'By day I work at an AI parking-device company; I also run a sporting-goods import business and online store. I use AI tools to organize my life and work, and when a problem keeps coming back, I build a small product to solve it.',
+      about1: '[Bio to come: the new version, including my current work at Twoway]',
       about2: '[Add: your skills, the tools you use, or what you would like to collaborate on]',
-      footTitle: 'Got an idea? Let us build something.', footNote: '© 2026 [Your Name]', email: 'Send email', social: '[Social link]',
-      cats: { all: 'All', traffic: 'Traffic', voice: 'Voice', service: 'Support' },
-      count: function (n, s) { return n + ' products · showing ' + s; },
-      mvTitle: 'Voice Simulator', mvLang: 'Chinese', mvText: '"Welcome to Weekend Warrior. Members get exclusive deals on all sporting goods today."',
-      mvV1: 'Warm female', mvV2: 'Calm male', mvV3: 'Lively child', mvTone: 'Speed 1.0x',
-      mcAuto: 'AI auto-reply on', mcT1: 'Ms. Wang', mcT1s: 'When will it ship?', mcT2: 'Kevin', mcT2s: 'Can I change size?', mcT3: 'Mr. Chen', mcT3s: 'Invoice question',
+      footTitle: 'Got an idea? Let us build something.', footNote: '© 2026 [Your Name]', email: 'Send email',
+      cats: { all: 'All', ai: 'AI apps', tools: 'Tools', ecommerce: 'E-commerce', learning: 'Learning & life' },
+      count: function (n, s) { return n + ' projects · showing ' + s; },
+      mvReady: 'Voice profile ready', mvChar1: 'Fox shrine maiden', mvChar2: 'Robot', mvChar3: 'Cat manager', mvBg: 'Green screen',
+      mvText: '"Welcome to the stream! Today I’m showing you our new camping gear."',
+      mcRole: 'AI employee · Support agent', mcPassed: 'Passed review · on shift', mcT1s: 'When will it ship?', mcT2: 'Website', mcT2s: 'Can I change size?', mcT3: 'Phone', mcT3s: 'Opening hours?',
       mcQ: 'When will the order I placed yesterday ship?', mcA: 'Hi! Order #A1024 has been picked and will ship this afternoon. We will send you the tracking number once it leaves.', mcQ2: 'Great, can I have it sent to my office instead?'
     }
   };
+  var STATUS_EN = { 'MVP': 'MVP', '使用中': 'In use', '已完成': 'Done', '文件': 'Write-up', '訓練中': 'Training', '開發中': 'In progress' };
+  var LIVE = { '使用中': 1, '已完成': 1 };
+  var WIP = { 'MVP': 1, '訓練中': 1, '開發中': 1 };
 
-  // url: '' = link not ready yet. The highway app sits at the site root, one level up.
-  var products = [
-    { id: 'highway', num: '01', cat: 'traffic', url: '../', snap: { type: 'img', src: 'assets/highway.jpg' },
-      zh: { name: '高速公路塞不塞', tech: '即時路況', desc: '選擇國道交流道或地標，馬上查詢路段是否壅塞，出門前先看一眼，避開塞車時段。' },
-      en: { name: 'Is the Highway Jammed?', tech: 'Live traffic', desc: 'Pick a freeway interchange or landmark and instantly see whether that stretch is congested, so you can check before you leave and skip the rush.' } },
-    { id: 'voice', num: '02', cat: 'voice', url: '', snap: { type: 'mock', tpl: 'mock-voice' },
-      zh: { name: '聲音模擬程式', tech: '語音 AI', desc: '輸入文字，模擬指定的聲音與語氣產生自然語音，適合旁白、配音與語音內容製作。' },
-      en: { name: 'Voice Simulator', tech: 'Voice AI', desc: 'Type in text and generate natural speech in a chosen voice and tone, for narration, voice-overs and audio content.' } },
-    { id: 'crew', num: '03', cat: 'service', url: '', snap: { type: 'mock', tpl: 'mock-crew' },
-      zh: { name: 'CREW 客服系統', tech: 'AI 客服', desc: '用 AI 自動回覆顧客的常見問題，整理客服訊息，讓小團隊也能即時回應每位客人。' },
-      en: { name: 'CREW Support', tech: 'AI support', desc: 'AI answers common customer questions and organizes support messages, so a small team can reply to every customer quickly.' } }
-  ];
+  // Snapshot per project: a real screenshot, an illustrative mock, or (default) the highlights only.
+  var SNAPS = {
+    highway: { type: 'img', src: 'assets/highway.jpg' },
+    voicesprite: { type: 'mock', tpl: 'mock-voicesprite' },
+    crew: { type: 'mock', tpl: 'mock-crew' }
+  };
+  // Extra links not in the source list. The highway app is served at the site root, one level up.
+  var EXTRA_LINKS = { highway: [{ type: 'demo', url: '../' }] };
+
+  var CAT_ICON = {
+    ai: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>',
+    tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.8-2.8z"/>',
+    ecommerce: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    learning: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'
+  };
+
+  var works = (window.WORKS || []).map(function (w) {
+    var links = (EXTRA_LINKS[w.id] || []).concat(w.links || []);
+    var seen = {};
+    links = links.filter(function (l) { if (seen[l.type]) return false; seen[l.type] = 1; return true; });
+    return Object.assign({}, w, { links: links, snap: SNAPS[w.id] || null });
+  });
 
   var saved = null;
   try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
@@ -298,10 +343,18 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
   var $ = function (id) { return document.getElementById(id); };
   var icon = {
     arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>',
+    code: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>',
     eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function t() { return T[state.lang]; }
+  function f(w, key) { var v = state.lang === 'en' ? w[key + '_en'] : w[key]; return v || w[key] || ''; }
+  function statusText(w) { return state.lang === 'en' ? (STATUS_EN[w.status] || w.status) : w.status; }
+  function linkHtml(l) {
+    var repo = l.type === 'repo';
+    return '<a class="open' + (repo ? ' repo' : '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+      (repo ? icon.code + esc(t().repo) : esc(t().open) + icon.arrow) + '</a>';
+  }
 
   function fillI18n(root) {
     root.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t()[el.getAttribute('data-i18n')]; });
@@ -319,111 +372,141 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     return node;
   }
 
+  function renderStats() {
+    var live = works.filter(function (w) { return LIVE[w.status]; }).length;
+    var cats = {}; works.forEach(function (w) { cats[w.category] = 1; });
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + works.length + '</b><span>' + esc(t().statWorks) + '</span></div>' +
+      '<div class="stat"><b>' + live + '</b><span>' + esc(t().statLive) + '</span></div>' +
+      '<div class="stat"><b>' + Object.keys(cats).length + '</b><span>' + esc(t().statCats) + '</span></div>';
+  }
+
   function renderFilters() {
-    var f = $('filters');
-    f.setAttribute('aria-label', t().filterLabel);
-    f.innerHTML = '';
-    ['all', 'traffic', 'voice', 'service'].forEach(function (k) {
+    var el = $('filters');
+    el.setAttribute('aria-label', t().filterLabel);
+    el.innerHTML = '';
+    ['all', 'ai', 'tools', 'ecommerce', 'learning'].forEach(function (k) {
+      var n = k === 'all' ? works.length : works.filter(function (w) { return w.category === k; }).length;
       var b = document.createElement('button');
-      b.type = 'button'; b.textContent = t().cats[k];
+      b.type = 'button';
+      b.innerHTML = esc(t().cats[k]) + '<span>' + n + '</span>';
       b.setAttribute('aria-pressed', String(k === state.cat));
       b.addEventListener('click', function () { state.cat = k; renderFilters(); renderGrid(); });
-      f.appendChild(b);
+      el.appendChild(b);
     });
   }
 
   function renderGrid() {
     var g = $('grid'); g.innerHTML = '';
-    var list = products.filter(function (p) { return state.cat === 'all' || p.cat === state.cat; });
-    $('count').textContent = t().count(products.length, list.length);
-    list.forEach(function (p) {
-      var c = p[state.lang];
+    var list = works.filter(function (w) { return state.cat === 'all' || w.category === state.cat; });
+    $('count').textContent = t().count(works.length, list.length);
+    list.forEach(function (w) {
       var el = document.createElement('article');
       el.className = 'card';
-      var thumb = p.snap.type === 'img'
-        ? '<img src="' + p.snap.src + '" alt="' + esc(c.name) + '" loading="lazy">'
-        : '<div class="num">' + p.num + '</div><div class="mini"></div>';
-      var open = p.url
-        ? '<a class="open" href="' + p.url + '" target="_blank" rel="noopener">' + esc(t().open) + icon.arrow + '</a>'
-        : '<a class="open" aria-disabled="true" role="link">' + esc(t().openSoon) + '</a>';
+      var cls = LIVE[w.status] ? ' live' : (WIP[w.status] ? ' wip' : '');
+      var thumb;
+      if (w.snap && w.snap.type === 'img') thumb = '<img src="' + w.snap.src + '" alt="' + esc(f(w, 'name')) + '" loading="lazy">';
+      else if (w.snap) thumb = '<div class="mini"></div>';
+      else thumb = '<div class="num">' + String(w.order).padStart(2, '0') + '</div>' +
+        '<svg class="cat-ico" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CAT_ICON[w.category] + '</svg>';
       el.innerHTML =
-        '<div class="thumb">' + thumb + '</div>' +
+        '<div class="thumb">' + thumb + '<span class="status' + cls + '">' + esc(statusText(w)) + '</span></div>' +
         '<div class="body">' +
-          '<div class="tags"><span class="tag cat">' + esc(t().cats[p.cat]) + '</span><span class="tag">' + esc(c.tech) + '</span></div>' +
-          '<h3>' + esc(c.name) + '</h3><p class="desc">' + esc(c.desc) + '</p>' +
-          '<div class="actions">' + open +
+          '<div class="tags"><span class="tag cat">' + esc(t().cats[w.category]) + '</span></div>' +
+          '<h3>' + esc(f(w, 'name')) + '</h3><p class="desc">' + esc(f(w, 'summary')) + '</p>' +
+          '<div class="actions">' + w.links.map(linkHtml).join('') +
             '<button type="button" class="peek" aria-haspopup="dialog" aria-expanded="false" aria-controls="qv">' + icon.eye + esc(t().peek) + '</button>' +
           '</div>' +
         '</div>';
-      if (p.snap.type === 'mock') el.querySelector('.mini').appendChild(buildMock(p.snap.tpl));
+      if (w.snap && w.snap.type === 'mock') el.querySelector('.mini').appendChild(buildMock(w.snap.tpl));
       var peek = el.querySelector('.peek');
-      peek.addEventListener('mouseenter', function () { hoverOpen(p, peek); });
+      peek.addEventListener('mouseenter', function () { hoverOpen(w, peek); });
       peek.addEventListener('mouseleave', scheduleClose);
-      peek.addEventListener('focus', function () { if (!qv.classList.contains('expanded')) openQV(p, peek, false); });
+      peek.addEventListener('focus', function () { if (!qv.classList.contains('expanded')) openQV(w, peek, false); });
       peek.addEventListener('blur', scheduleClose);
-      peek.addEventListener('click', function () { openQV(p, peek, true); });
+      peek.addEventListener('click', function () { openQV(w, peek, true); });
       g.appendChild(el);
     });
   }
 
   /* ---------- quick view ---------- */
   var qv = $('qv'), scrim = $('scrim');
-  var current = null, anchor = null, openTimer = null, closeTimer = null;
+  var current = null, anchor = null, openTimer = null, closeTimer = null, quietUntil = 0;
 
+  // Put the preview above or below its button, shrinking it to fit, and never over the button itself.
   function place(btn) {
-    var r = btn.getBoundingClientRect(), w = qv.offsetWidth, h = qv.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var left = Math.min(Math.max(16, r.left), vw - w - 16);
-    var top = r.top - h - 12;                       // prefer above the button
-    if (top < 16) top = Math.min(r.bottom + 12, vh - h - 16); // else below
-    qv.style.left = left + 'px'; qv.style.top = Math.max(16, top) + 'px';
+    var GAP = 12, M = 16;
+    var r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    qv.style.maxHeight = '';
+    var w = qv.offsetWidth, h = qv.offsetHeight;
+    var above = r.top - GAP - M, below = vh - r.bottom - GAP - M;
+    var left = Math.min(Math.max(M, r.left), vw - w - M), top;
+    if (h <= above) top = r.top - GAP - h;
+    else if (h <= below) top = r.bottom + GAP;
+    else if (Math.max(above, below) >= 280) {
+      var up = above >= below;
+      qv.style.maxHeight = (up ? above : below) + 'px';
+      h = qv.offsetHeight;
+      top = up ? r.top - GAP - h : r.bottom + GAP;
+    } else {
+      // Too little room above and below: sit beside the button.
+      left = r.right + GAP + w <= vw - M ? r.right + GAP : Math.max(M, r.left - GAP - w);
+      top = Math.min(Math.max(M, r.top + r.height / 2 - h / 2), vh - h - M);
+    }
+    qv.style.left = left + 'px'; qv.style.top = top + 'px';
   }
-  function fillQV(p) {
-    var c = p[state.lang];
-    $('qvTitle').textContent = c.name;
-    $('qvBadge').textContent = p.snap.type === 'img' ? t().real : t().mock;
-    $('qvNote').textContent = p.snap.type === 'img' ? t().noteReal : t().noteMock;
+  function section(title, text) { return text ? '<div><h4>' + esc(title) + '</h4><p>' + esc(text) + '</p></div>' : ''; }
+  function fillQV(w) {
+    $('qvTitle').textContent = f(w, 'name');
+    var kind = !w.snap ? 'info' : (w.snap.type === 'img' ? 'shot' : 'mock');
+    $('qvBadge').textContent = t()[kind];
+    $('qvNote').textContent = kind === 'shot' ? t().noteShot : kind === 'mock' ? t().noteMock : statusText(w);
     var stage = $('qvStage'); stage.innerHTML = '';
-    if (p.snap.type === 'img') {
-      var img = new Image(); img.src = p.snap.src; img.alt = c.name; stage.appendChild(img);
-    } else stage.appendChild(buildMock(p.snap.tpl));
-    var o = $('qvOpen');
-    if (p.url) { o.href = p.url; o.removeAttribute('aria-disabled'); o.innerHTML = esc(t().open) + icon.arrow; }
-    else { o.removeAttribute('href'); o.setAttribute('aria-disabled', 'true'); o.textContent = t().openSoon; }
+    stage.hidden = !w.snap;
+    if (w.snap && w.snap.type === 'img') { var img = new Image(); img.src = w.snap.src; img.alt = f(w, 'name'); stage.appendChild(img); }
+    else if (w.snap) stage.appendChild(buildMock(w.snap.tpl));
+    var tools = (w.tools || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+    $('qvDetail').innerHTML =
+      section(t().hPain, f(w, 'pain_point')) + section(t().hSol, f(w, 'solution')) +
+      section(t().hAI, f(w, 'ai_role')) + section(t().hHi, f(w, 'highlight')) +
+      (tools ? '<div><h4>' + esc(t().hTools) + '</h4><div class="toolchips">' + tools + '</div></div>' : '') +
+      (f(w, 'my_note') ? '<div class="note"><h4>' + esc(t().hNote) + '</h4><p>' + esc(f(w, 'my_note')) + '</p></div>' : '');
+    $('qvLinks').innerHTML = w.links.map(linkHtml).join('');
     $('qvClose').setAttribute('aria-label', t().close);
     syncExpandBtn();
   }
-  function syncExpandBtn() {
-    $('qvExpand').setAttribute('aria-label', qv.classList.contains('expanded') ? t().shrink : t().expand);
-  }
+  function syncExpandBtn() { $('qvExpand').setAttribute('aria-label', qv.classList.contains('expanded') ? t().shrink : t().expand); }
   function setExpanded(on) {
+    if (on) qv.style.maxHeight = '';
     qv.classList.toggle('expanded', on);
     scrim.classList.toggle('show', on);
     qv.setAttribute('aria-modal', String(on));
     syncExpandBtn();
     if (!on && anchor) place(anchor);
   }
-  function openQV(p, btn, expand) {
+  function openQV(w, btn, expand) {
     clearTimeout(closeTimer); clearTimeout(openTimer);
     if (anchor && anchor !== btn) anchor.setAttribute('aria-expanded', 'false');
-    current = p; anchor = btn;
-    fillQV(p);
+    current = w; anchor = btn;
+    fillQV(w);
+    qv.querySelector('.qv-scroll').scrollTop = 0;
     btn.setAttribute('aria-expanded', 'true');
     if (expand) setExpanded(true);
     else if (!qv.classList.contains('expanded')) place(btn);
     qv.classList.add('show');
     if (expand) $('qvClose').focus();
   }
-  function hoverOpen(p, btn) {
-    if (qv.classList.contains('expanded')) return;
+  function hoverOpen(w, btn) {
+    if (qv.classList.contains('expanded') || Date.now() < quietUntil) return;
     clearTimeout(closeTimer); clearTimeout(openTimer);
-    openTimer = setTimeout(function () { openQV(p, btn, false); }, 120);
+    openTimer = setTimeout(function () { openQV(w, btn, false); }, 120);
   }
   function closeQV() {
     clearTimeout(openTimer); clearTimeout(closeTimer);
     qv.classList.remove('show');
     if (anchor) anchor.setAttribute('aria-expanded', 'false');
     var back = qv.classList.contains('expanded') ? anchor : null;
+    if (back) quietUntil = Date.now() + 600; // the pointer may still rest on the button: don't pop the preview straight back
     setTimeout(function () { if (!qv.classList.contains('show')) setExpanded(false); }, 220);
     scrim.classList.remove('show');
     if (back) back.focus();
@@ -452,8 +535,7 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);display:flex;flex-wr
     document.title = state.lang === 'zh' ? 'AI 產品作品集' : 'AI Product Portfolio';
     $('langBtn').setAttribute('aria-label', t().toggleLabel);
     fillI18n(document);
-    renderFilters(); renderGrid();
-    if (current && anchor) fillQV(current);
+    renderStats(); renderFilters(); renderGrid();
   }
   $('langBtn').addEventListener('click', function () {
     state.lang = state.lang === 'zh' ? 'en' : 'zh';
