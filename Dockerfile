@@ -2,6 +2,7 @@ FROM node:20-alpine
 WORKDIR /app
 COPY server.js index.html ./
 COPY scripts ./scripts
+COPY portfolio ./portfolio
 ENV PORT=8080
 EXPOSE 8080
 USER node

@@ -15,6 +15,12 @@ const PATH_LIVE = process.env.TDX_PATH_LIVE || '/v2/Road/Traffic/Live/Freeway';
 const CACHE_MS = 60 * 1000;
 const WEB_ROOT = __dirname;
 const STATIC = new Set(['/', '/index.html']);
+// 個人作品集（portfolio/）：只開放這幾個檔案
+const PORTFOLIO = {
+  '/portfolio/': ['portfolio/index.html', 'text/html; charset=utf-8'],
+  '/portfolio/index.html': ['portfolio/index.html', 'text/html; charset=utf-8'],
+  '/portfolio/assets/highway.jpg': ['portfolio/assets/highway.jpg', 'image/jpeg'],
+};
 
 let token = null, tokenExp = 0, cache = null, cacheAt = 0, sectionCache = null, sectionAt = 0;
 
@@ -95,6 +101,11 @@ const server = http.createServer(async (req, res) => {
     if (STATIC.has(u.pathname)) {
       const f = path.join(WEB_ROOT, 'index.html');
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return fs.createReadStream(f).pipe(res);
+    }
+    if (u.pathname === '/portfolio') { res.writeHead(301, { location: '/portfolio/' }); return res.end(); }
+    if (PORTFOLIO[u.pathname]) {
+      const [file, type] = PORTFOLIO[u.pathname];
+      res.writeHead(200, { 'content-type': type }); return fs.createReadStream(path.join(WEB_ROOT, file)).pipe(res);
     }
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Not found');
   } catch (e) { json(res, 500, { ok: false, error: String(e.message || e) }); }

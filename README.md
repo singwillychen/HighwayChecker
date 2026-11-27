@@ -21,3 +21,12 @@ docker exec highway-checker node scripts/tdx-test.js      # 測 TDX 介接
 ```
 
 `/api/tdx/raw?kind=section` 與 `kind=live` 會回傳 TDX 原始資料前 3 筆，用來核對欄位名稱。
+
+## 個人作品集（`portfolio/`）
+
+純靜態頁面，展示高速公路塞不塞、聲音模擬程式、CREW 客服系統，含中英切換與「快速檢視」快照。
+
+- Docker / NAS：與上面同一個容器，打開 `http://NAS的IP:8080/portfolio/`。
+- GitHub Pages：Settings → Pages → Source 選「Deploy from a branch」，選分支與 `/ (root)`，
+  網址為 `https://<帳號>.github.io/HighwayChecker/portfolio/`（根目錄就是高速公路塞不塞）。
+- 產品資料（名稱、說明、網址、快照）都在 `portfolio/index.html` 的 `products` 陣列；`url` 留空會顯示「網址待補」。
